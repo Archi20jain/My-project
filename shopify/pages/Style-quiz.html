@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Style DNA Quiz — Shopify</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/navbar-hero.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body { cursor:default; background: #07040f; }
+    .navbar { position:sticky!important; top:0!important; background:rgba(8,4,20,0.98)!important; }
+
+    .quiz-page { min-height: 100vh; padding: 60px 5%; }
+    .quiz-hero { text-align:center; margin-bottom: 60px; }
+    .quiz-hero h1 { font-family:var(--font-display); font-size:clamp(2.5rem,5vw,4rem); color:white; margin-bottom:14px; }
+    .quiz-hero p { color:rgba(255,255,255,0.55); font-size:1.05rem; max-width:500px; margin:0 auto; }
+
+    /* Progress bar */
+    .quiz-progress-wrap { max-width:600px; margin:0 auto 50px; }
+    .quiz-progress-info { display:flex; justify-content:space-between; color:rgba(255,255,255,0.5); font-size:0.85rem; margin-bottom:10px; }
+    .quiz-progress-bar { height:4px; background:rgba(255,255,255,0.1); border-radius:99px; overflow:hidden; }
+    .quiz-progress-fill { height:100%; background:var(--gradient); border-radius:99px; transition:width 0.5s ease; }
+
+    /* Question card */
+    .quiz-card {
+      max-width: 700px; margin: 0 auto;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 24px; padding: 50px;
+      backdrop-filter: blur(20px);
+      animation: fadeInUp 0.5s ease;
+    }
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+    .question-num { font-size:0.78rem; font-weight:700; letter-spacing:0.18em; color:var(--primary); text-transform:uppercase; margin-bottom:14px; }
+    .question-text { font-family:var(--font-display); font-size:clamp(1.4rem,3vw,2rem); color:white; margin-bottom:36px; line-height:1.3; }
+
+    /* Options grid */
+    .options-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .option-btn {
+      padding: 18px 20px;
+      background: rgba(255,255,255,0.05);
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      color: rgba(255,255,255,0.8);
+      font-size:0.92rem; font-weight:500;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-align:left;
+      display:flex; align-items:center; gap:12px;
+    }
+    .option-btn .opt-emoji { font-size:1.5rem; flex-shrink:0; }
+    .option-btn:hover { border-color:rgba(124,58,237,0.5); background:rgba(124,58,237,0.1); color:white; transform:translateY(-2px); }
+    .option-btn.selected { border-color:var(--primary); background:rgba(124,58,237,0.2); color:white; box-shadow:0 0 0 4px rgba(124,58,237,0.1); }
+    .option-btn .opt-check { margin-left:auto; width:22px; height:22px; border-radius:50%; border:2px solid rgba(255,255,255,0.2); display:flex; align-items:center; justify-content:center; font-size:0.7rem; flex-shrink:0; }
+    .option-btn.selected .opt-check { background:var(--primary); border-color:var(--primary); }
+
+    /* Nav buttons */
+    .quiz-nav { display:flex; justify-content:space-between; align-items:center; margin-top:36px; }
+    .quiz-back { color:rgba(255,255,255,0.4); font-size:0.9rem; cursor:pointer; display:flex; align-items:center; gap:6px; transition:color 0.2s; }
+    .quiz-back:hover { color:white; }
+    .quiz-next { padding:14px 36px; background:var(--gradient); color:white; font-weight:700; border-radius:12px; cursor:pointer; transition:all 0.3s; font-size:0.95rem; display:flex; align-items:center; gap:8px; box-shadow:0 6px 20px rgba(124,58,237,0.4); }
+    .quiz-next:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(124,58,237,0.5); }
+    .quiz-next:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
+
+    /* Result */
+    .quiz-result {
+      max-width:700px; margin:0 auto;
+      text-align:center; animation:fadeInUp 0.6s ease;
+    }
+    .result-badge { font-size:5rem; margin-bottom:20px; }
+    .result-title { font-family:var(--font-display); font-size:clamp(2rem,4vw,3rem); color:white; margin-bottom:12px; }
+    .result-subtitle { font-size:1.1rem; font-weight:700; margin-bottom:16px; }
+    .result-desc { color:rgba(255,255,255,0.6); line-height:1.7; max-width:500px; margin:0 auto 36px; }
+    .result-tags { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:40px; }
+    .result-tag { padding:8px 20px; border-radius:99px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:rgba(255,255,255,0.8); font-size:0.85rem; font-weight:600; }
+    .result-products-title { font-family:var(--font-display); font-size:1.5rem; color:white; margin-bottom:24px; }
+    .result-products { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; text-align:left; }
+    .result-product-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:14px; overflow:hidden; transition:all 0.3s; }
+    .result-product-card:hover { border-color:rgba(124,58,237,0.4); transform:translateY(-4px); }
+    .result-product-card img { width:100%; height:160px; object-fit:cover; }
+    .result-product-card .rpc-info { padding:14px; }
+    .result-product-card .rpc-name { color:white; font-weight:600; font-size:0.88rem; margin-bottom:6px; }
+    .result-product-card .rpc-price { color:var(--primary); font-weight:800; font-size:0.95rem; }
+    .result-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
+
+    @media(max-width:600px){
+      .options-grid{grid-template-columns:1fr}
+      .quiz-card{padding:30px 24px}
+      .result-products{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar"><div class="nav-left"><a href="../index.html" class="brand">SHOPIFY</a></div><div class="nav-actions"><a href="cart.html" class="nav-icon cart-btn"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a><a href="login.html" class="nav-icon nav-cta">Sign In</a></div></nav>
+
+<div class="quiz-page">
+  <div class="quiz-hero">
+    <p style="display:inline-block;background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);color:#c084fc;padding:6px 18px;border-radius:99px;font-size:0.8rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:16px">✦ Exclusive Feature</p>
+    <h1>Discover Your<br/><span class="gradient-text">Style DNA</span></h1>
+    <p>Answer 5 quick questions and we'll show you outfits made for your personality.</p>
+  </div>
+
+  <!-- Progress -->
+  <div class="quiz-progress-wrap" id="progressWrap">
+    <div class="quiz-progress-info"><span id="progressLabel">Question 1 of 5</span><span id="progressPct">0%</span></div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+
+  <!-- Quiz container -->
+  <div id="quizContainer"></div>
+</div>
+
+<script src="../js/products.js"></script>
+<script src="../js/cart.js"></script>
+<script>
+const QUESTIONS = [
+  {
+    id:1, text:"How would you describe your ideal weekend?",
+    options:[
+      {emoji:"🏖️", text:"Beach, sundresses and sunsets", style:"boho"},
+      {emoji:"🏙️", text:"City strolls, cafés and galleries", style:"chic"},
+      {emoji:"🎮", text:"Chill at home in comfy clothes", style:"casual"},
+      {emoji:"🎉", text:"Parties, dancing and looking glam", style:"glam"}
+    ]
+  },
+  {
+    id:2, text:"Which colour palette speaks to your soul?",
+    options:[
+      {emoji:"🌸", text:"Soft pastels — blush, lavender, mint", style:"soft"},
+      {emoji:"🖤", text:"Neutrals & black — clean and minimal", style:"minimal"},
+      {emoji:"🌈", text:"Bold neons and bright colours", style:"bold"},
+      {emoji:"🍂", text:"Earthy tones — rust, olive, camel", style:"boho"}
+    ]
+  },
+  {
+    id:3, text:"Your go-to piece in any wardrobe?",
+    options:[
+      {emoji:"👗", text:"A flowy dress or pretty skirt", style:"soft"},
+      {emoji:"👖", text:"Well-fitted jeans and a crisp shirt", style:"chic"},
+      {emoji:"🧥", text:"An oversized hoodie or jacket", style:"casual"},
+      {emoji:"✨", text:"A statement co-ord set or gown", style:"glam"}
+    ]
+  },
+  {
+    id:4, text:"What's your beauty go-to?",
+    options:[
+      {emoji:"💧", text:"No-makeup, skincare-first glow", style:"minimal"},
+      {emoji:"💄", text:"Bold lip and defined eyes", style:"glam"},
+      {emoji:"🌿", text:"Natural, earthy tones only", style:"boho"},
+      {emoji:"🎨", text:"Experimental — different every day", style:"bold"}
+    ]
+  },
+  {
+    id:5, text:"Which fashion icon vibes with you?",
+    options:[
+      {emoji:"🦋", text:"Zendaya — effortless and daring", style:"bold"},
+      {emoji:"🌙", text:"Deepika Padukone — classic elegance", style:"chic"},
+      {emoji:"🌻", text:"Alia Bhatt — fun and relatable", style:"casual"},
+      {emoji:"💫", text:"Kylie Jenner — glamorous and luxe", style:"glam"}
+    ]
+  }
+];
+
+const RESULTS = {
+  glam: { emoji:"✨", title:"Glam Queen", subtitle:"You were born to sparkle", desc:"Your style is all about drama, luxury and confidence. You love statement pieces, shimmery fabrics and never shy away from bold fashion moments.", tags:["Statement Looks","Sequins & Satin","Bold Colours","Party Wear","High Heels"], category:"women", color:"#f59e0b" },
+  boho: { emoji:"🌿", title:"Boho Soul", subtitle:"Free-spirited and earthy", desc:"Flowy fabrics, natural textures and earthy tones define your aesthetic. You blend comfort with an artsy, free-spirited charm effortlessly.", tags:["Floral Prints","Ethnic Wear","Earthy Tones","Layered Jewellery","Kurtis"], category:"women", color:"#65a30d" },
+  chic: { emoji:"💼", title:"Corporate Chic", subtitle:"Polished, powerful, put-together", desc:"Clean lines, neutral tones and structured silhouettes. You look sharp in everything you wear and carry confidence like it's your best accessory.", tags:["Blazers","Monochrome","Minimal Jewellery","Tailored Fit","Classic Heels"], category:"men", color:"#2563eb" },
+  soft: { emoji:"🌸", title:"Soft Aesthetic", subtitle:"Gentle, dreamy and feminine", desc:"Pastels, lace, and delicate details are your love language. You create a soft, romantic aura everywhere you go.", tags:["Pastel Tones","Lace & Ruffles","Floral Dresses","Pearl Jewellery","Ballet Flats"], category:"women", color:"#ec4899" },
+  casual: { emoji:"😎", title:"Chill Streetwear", subtitle:"Comfort is the real flex", desc:"You're all about looking good without trying too hard. Oversized fits, sneakers and hoodies are your uniform — and somehow it always works.", tags:["Oversized Fits","Sneakers","Hoodies","Joggers","Caps"], category:"men", color:"#7c3aed" },
+  minimal: { emoji:"🖤", title:"Modern Minimalist", subtitle:"Less is always more", desc:"You believe in investing in quality over quantity. Clean cuts, neutral shades and timeless pieces are the foundation of your wardrobe.", tags:["Neutral Palette","Clean Lines","Quality Basics","Turtlenecks","White Sneakers"], category:"women", color:"#374151" },
+  bold: { emoji:"🎨", title:"Bold & Experimental", subtitle:"Fashion is your art form", desc:"Trends? You set them. You mix patterns, play with colour and always take the look further than anyone expected. You're the most stylish person in every room.", tags:["Mixed Prints","Neons","Avant-garde","Statement Accessories","Fashion Risk-taker"], category:"women", color:"#ef4444" }
+};
+
+let currentQ = 0;
+let answers = [];
+
+document.addEventListener('DOMContentLoaded', function(){
+  renderQuestion();
+  updateCartBadge();
+});
+
+function renderQuestion(){
+  const q = QUESTIONS[currentQ];
+  const pct = Math.round((currentQ / QUESTIONS.length) * 100);
+  document.getElementById('progressLabel').textContent = 'Question ' + (currentQ+1) + ' of ' + QUESTIONS.length;
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  document.getElementById('quizContainer').innerHTML = `
+    <div class="quiz-card">
+      <p class="question-num">Question ${currentQ+1} / ${QUESTIONS.length}</p>
+      <h2 class="question-text">${q.text}</h2>
+      <div class="options-grid">
+        ${q.options.map((opt, i) => `
+          <button class="option-btn" onclick="selectOption(this,'${opt.style}')" data-index="${i}">
+            <span class="opt-emoji">${opt.emoji}</span>
+            <span>${opt.text}</span>
+            <span class="opt-check"><i class="fas fa-check" style="display:none"></i></span>
+          </button>`).join('')}
+      </div>
+      <div class="quiz-nav">
+        <button class="quiz-back" onclick="goBack()" ${currentQ === 0 ? 'style="visibility:hidden"' : ''}><i class="fas fa-arrow-left"></i> Back</button>
+        <button class="quiz-next" id="nextBtn" onclick="goNext()" disabled>${currentQ === QUESTIONS.length-1 ? 'See My Results <i class="fas fa-sparkles"></i>' : 'Next <i class="fas fa-arrow-right"></i>'}</button>
+      </div>
+    </div>`;
+
+  // Restore previous answer if any
+  if(answers[currentQ]){
+    document.querySelectorAll('.option-btn').forEach(function(btn){
+      if(btn.dataset.index == answers[currentQ].index){
+        btn.classList.add('selected');
+        btn.querySelector('.opt-check i').style.display = 'block';
+        document.getElementById('nextBtn').disabled = false;
+      }
+    });
+  }
+}
+
+function selectOption(btn, style){
+  document.querySelectorAll('.option-btn').forEach(function(b){
+    b.classList.remove('selected');
+    b.querySelector('.opt-check i').style.display='none';
+  });
+  btn.classList.add('selected');
+  btn.querySelector('.opt-check i').style.display='block';
+  answers[currentQ] = { style: style, index: btn.dataset.index };
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function goNext(){
+  if(!answers[currentQ]) return;
+  if(currentQ < QUESTIONS.length - 1){
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function goBack(){
+  if(currentQ > 0){ currentQ--; renderQuestion(); }
+}
+
+function showResult(){
+  // Count style votes
+  const votes = {};
+  answers.forEach(function(a){ votes[a.style] = (votes[a.style]||0)+1; });
+  const winner = Object.keys(votes).reduce(function(a,b){ return votes[a]>votes[b]?a:b; });
+  const result = RESULTS[winner] || RESULTS.casual;
+
+  document.getElementById('progressWrap').style.display='none';
+  document.getElementById('progressFill').style.width='100%';
+
+  // Get recommended products
+  const allP = [...PRODUCTS,...NEW_ARRIVALS];
+  const recs = allP.filter(function(p){ return p.category===result.category; }).slice(0,3);
+
+  document.getElementById('quizContainer').innerHTML = `
+    <div class="quiz-result">
+      <div class="result-badge">${result.emoji}</div>
+      <p style="color:${result.color};font-weight:700;font-size:0.85rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px">Your Style DNA</p>
+      <h2 class="result-title">${result.title}</h2>
+      <p class="result-subtitle" style="color:${result.color}">${result.subtitle}</p>
+      <p class="result-desc">${result.desc}</p>
+      <div class="result-tags">
+        ${result.tags.map(function(t){ return '<span class="result-tag">'+t+'</span>'; }).join('')}
+      </div>
+      ${recs.length ? `
+      <h3 class="result-products-title">✨ Picked Just For You</h3>
+      <div class="result-products">
+        ${recs.map(function(p){ return `
+          <div class="result-product-card">
+            <img src="../${p.img}" alt="${p.name}" onerror="this.src='../images/placeholder.jpg'"/>
+            <div class="rpc-info">
+              <p class="rpc-name">${p.name}</p>
+              <p class="rpc-price">₹${p.price.toLocaleString()}</p>
+              <button onclick="addToCart(${JSON.stringify(p).replace(/"/g,"'")})" style="margin-top:8px;width:100%;padding:8px;background:var(--gradient);color:white;border-radius:8px;font-size:0.8rem;font-weight:700;cursor:pointer">Add to Cart</button>
+            </div>
+          </div>`; }).join('')}
+      </div>` : ''}
+      <div class="result-actions">
+        <a href="${result.category}.html" class="btn-primary">Shop ${result.title} Picks <i class="fas fa-arrow-right"></i></a>
+        <button onclick="currentQ=0;answers=[];document.getElementById('progressWrap').style.display='block';renderQuestion()" class="btn-outline">Retake Quiz</button>
+        <a href="../index.html" class="btn-outline">Back to Home</a>
+      </div>
+    </div>`;
+}
+</script>
+</body>
+</html>

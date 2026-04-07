@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shopify — Where Style Meets Soul</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="custom-cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <span class="loader-brand">SHOPIFY</span>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-left">
+    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+    <a href="index.html" class="brand">SHOPIFY</a>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li class="dropdown">
+      <a href="#">Men <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown-menu">
+        <a href="pages/men.html">T-Shirts</a>
+        <a href="pages/men.html">Jeans & Trousers</a>
+        <a href="pages/men.html">Shirts</a>
+        <a href="pages/men.html">Jackets</a>
+        <a href="pages/men.html">Footwear</a>
+        <a href="pages/men.html">Accessories</a>
+      </div>
+    </li>
+    <li class="dropdown">
+      <a href="#">Women <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown-menu">
+        <a href="pages/women.html">Dresses</a>
+        <a href="pages/women.html">Tops & Blouses</a>
+        <a href="pages/women.html">Sarees</a>
+        <a href="pages/women.html">Lehengas</a>
+        <a href="pages/women.html">Footwear</a>
+        <a href="pages/women.html">Handbags</a>
+      </div>
+    </li>
+    <li class="dropdown">
+      <a href="#">Kids <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown-menu">
+        <a href="pages/kids.html">Boys 2–8 yrs</a>
+        <a href="pages/kids.html">Girls 2–8 yrs</a>
+        <a href="pages/kids.html">Boys 9–16 yrs</a>
+        <a href="pages/kids.html">Girls 9–16 yrs</a>
+        <a href="pages/kids.html">Toys & Games</a>
+      </div>
+    </li>
+    <li class="dropdown">
+      <a href="#">Beauty <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown-menu">
+        <a href="pages/beauty.html">Makeup</a>
+        <a href="pages/beauty.html">Skincare</a>
+        <a href="pages/beauty.html">Hair Care</a>
+        <a href="pages/beauty.html">Fragrances</a>
+        <a href="pages/beauty.html">Nail Art</a>
+      </div>
+    </li>
+    <li><a href="pages/electronics.html">Electronics</a></li>
+    <li><a href="pages/home-decor.html">Home</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+    <a href="pages/wishlist.html" class="nav-icon"><i class="fas fa-heart"></i><span class="badge" id="wishlistCount">0</span></a>
+    <a href="pages/cart.html" class="nav-icon cart-btn"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a>
+    <a href="pages/login.html" class="nav-icon user-btn" id="userBtn"><i class="fas fa-user"></i></a>
+  </div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+  <div class="search-content">
+    <h2>What are you looking for?</h2>
+    <div class="search-bar">
+      <input type="text" placeholder="Search products, brands, categories..." id="searchInput"/>
+      <button><i class="fas fa-arrow-right"></i></button>
+    </div>
+    <div class="trending-searches">
+      <span>Trending:</span>
+      <a href="#">Summer Dress</a>
+      <a href="#">Sneakers</a>
+      <a href="#">Lipstick</a>
+      <a href="#">Skincare</a>
+      <a href="#">Jackets</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active" style="background: linear-gradient(135deg, #1a0533 0%, #3d0066 50%, #6600cc 100%)">
+      <div class="hero-content">
+        <p class="hero-tag">New Collection 2025</p>
+        <h1>Dress Like<br/><span class="gradient-text">You Mean It</span></h1>
+        <p class="hero-sub">Discover curated fashion for every soul, every story, every season.</p>
+        <div class="hero-btns">
+          <a href="pages/women.html" class="btn-primary">Shop Women</a>
+          <a href="pages/men.html" class="btn-outline">Shop Men</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="images/hero-women.jpg" alt="Fashion Model" class="hero-img floating"/>
+      </div>
+    </div>
+    <div class="hero-slide" style="background: linear-gradient(135deg, #0a1628 0%, #1a3a5c 50%, #0066cc 100%)">
+      <div class="hero-content">
+        <p class="hero-tag">Summer Sale — Up to 60% OFF</p>
+        <h1>Beauty<br/><span class="gradient-text">Redefined</span></h1>
+        <p class="hero-sub">Premium skincare and makeup for your most radiant self.</p>
+        <div class="hero-btns">
+          <a href="pages/beauty.html" class="btn-primary">Explore Beauty</a>
+          <a href="#" class="btn-outline">View Offers</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="images/hero-beauty.jpg" alt="Beauty Products" class="hero-img floating"/>
+      </div>
+    </div>
+    <div class="hero-slide" style="background: linear-gradient(135deg, #1a2800 0%, #3a5500 50%, #5c8800 100%)">
+      <div class="hero-content">
+        <p class="hero-tag">Kids Collection</p>
+        <h1>Play Bold,<br/><span class="gradient-text">Wear Fun</span></h1>
+        <p class="hero-sub">Colorful, comfy and durable clothing for your little ones.</p>
+        <div class="hero-btns">
+          <a href="pages/kids.html" class="btn-primary">Shop Kids</a>
+          <a href="#" class="btn-outline">View Toys</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="images/hero-kids.jpg" alt="Kids Fashion" class="hero-img floating"/>
+      </div>
+    </div>
+  </div>
+  <div class="hero-controls">
+    <button class="hero-prev" id="heroPrev"><i class="fas fa-chevron-left"></i></button>
+    <div class="hero-dots" id="heroDots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+    <button class="hero-next" id="heroNext"><i class="fas fa-chevron-right"></i></button>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span><div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>FREE SHIPPING OVER ₹999</span><span class="dot-sep">✦</span>
+    <span>NEW ARRIVALS EVERY MONDAY</span><span class="dot-sep">✦</span>
+    <span>EASY 30-DAY RETURNS</span><span class="dot-sep">✦</span>
+    <span>COD AVAILABLE</span><span class="dot-sep">✦</span>
+    <span>EXCLUSIVE MEMBER DISCOUNTS</span><span class="dot-sep">✦</span>
+    <span>FREE SHIPPING OVER ₹999</span><span class="dot-sep">✦</span>
+    <span>NEW ARRIVALS EVERY MONDAY</span><span class="dot-sep">✦</span>
+    <span>EASY 30-DAY RETURNS</span><span class="dot-sep">✦</span>
+    <span>COD AVAILABLE</span><span class="dot-sep">✦</span>
+    <span>EXCLUSIVE MEMBER DISCOUNTS</span><span class="dot-sep">✦</span>
+  </div>
+</div>
+
+<!-- CATEGORY GRID -->
+<section class="categories section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">Browse By</p>
+      <h2>Shop Every <span class="highlight">Category</span></h2>
+    </div>
+    <div class="category-grid">
+      <a href="pages/men.html" class="cat-card cat-men">
+        <img src="images/cat-men.jpg" alt="Men"/>
+        <div class="cat-overlay">
+          <h3>Men</h3>
+          <span>200+ Products</span>
+        </div>
+      </a>
+      <a href="pages/women.html" class="cat-card cat-women">
+        <img src="images/cat-women.jpg" alt="Women"/>
+        <div class="cat-overlay">
+          <h3>Women</h3>
+          <span>350+ Products</span>
+        </div>
+      </a>
+      <a href="pages/kids.html" class="cat-card cat-kids">
+        <img src="images/cat-kids.jpg" alt="Kids"/>
+        <div class="cat-overlay">
+          <h3>Kids</h3>
+          <span>150+ Products</span>
+        </div>
+      </a>
+      <a href="pages/beauty.html" class="cat-card cat-beauty">
+        <img src="images/cat-beauty.jpg" alt="Beauty"/>
+        <div class="cat-overlay">
+          <h3>Beauty</h3>
+          <span>180+ Products</span>
+        </div>
+      </a>
+      <a href="pages/beauty.html" class="cat-card cat-skincare">
+        <img src="images/cat-skincare.jpg" alt="Skincare"/>
+        <div class="cat-overlay">
+          <h3>Skincare</h3>
+          <span>120+ Products</span>
+        </div>
+      </a>
+      <a href="pages/electronics.html" class="cat-card cat-electronics">
+        <img src="images/cat-electronics.jpg" alt="Electronics"/>
+        <div class="cat-overlay">
+          <h3>Electronics</h3>
+          <span>90+ Products</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED BANNER -->
+<section class="featured-banner">
+  <div class="banner-left">
+    <div class="banner-content">
+      <p class="banner-tag">Limited Edition</p>
+      <h2>Summer Sale<br/><span>Up to 70% OFF</span></h2>
+      <a href="pages/women.html" class="btn-primary">Shop Now</a>
+    </div>
+    <img src="images/banner-summer.jpg" alt="Summer Sale"/>
+  </div>
+  <div class="banner-right">
+    <div class="banner-mini">
+      <img src="images/banner-beauty.jpg" alt="Beauty"/>
+      <div>
+        <p>Beauty Essentials</p>
+        <h4>New Arrivals</h4>
+        <a href="pages/beauty.html">Explore →</a>
+      </div>
+    </div>
+    <div class="banner-mini">
+      <img src="images/banner-kids.jpg" alt="Kids"/>
+      <div>
+        <p>Kids Collection</p>
+        <h4>Flat 40% OFF</h4>
+        <a href="pages/kids.html">Shop Kids →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDING PRODUCTS -->
+<section class="products-section section" id="trending">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">Hot Right Now</p>
+      <h2>Trending <span class="highlight">Products</span></h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="men">Men</button>
+      <button class="tab" data-filter="women">Women</button>
+      <button class="tab" data-filter="beauty">Beauty</button>
+      <button class="tab" data-filter="kids">Kids</button>
+    </div>
+    <div class="products-grid" id="trendingGrid">
+      <!-- JS will inject products here -->
+    </div>
+    <div class="view-all-wrap">
+      <a href="pages/women.html" class="btn-outline-dark">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- STYLE QUIZ SECTION (Unique Feature) -->
+<section class="style-quiz section">
+  <div class="container">
+    <div class="quiz-card">
+      <div class="quiz-left">
+        <p class="section-tag">Exclusive Feature</p>
+        <h2>Find Your<br/><span class="highlight">Style DNA</span></h2>
+        <p>Take our 60-second AI style quiz and get personalized outfit recommendations tailored just for you.</p>
+        <a href="pages/style-quiz.html" class="btn-primary">Take the Quiz <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="quiz-right">
+        <div class="quiz-cards-stack">
+          <div class="style-pill" style="--delay:0s">🌸 Soft Aesthetic</div>
+          <div class="style-pill" style="--delay:0.2s">🖤 Streetwear</div>
+          <div class="style-pill" style="--delay:0.4s">💼 Corporate Chic</div>
+          <div class="style-pill" style="--delay:0.6s">🌿 Boho Vibes</div>
+          <div class="style-pill" style="--delay:0.8s">✨ Glam Queen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="products-section section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">Just Dropped</p>
+      <h2>New <span class="highlight">Arrivals</span></h2>
+    </div>
+    <div class="products-grid" id="newArrivalsGrid">
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STRIP -->
+<section class="brands-section section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">We Carry</p>
+      <h2>Top <span class="highlight">Brands</span></h2>
+    </div>
+    <div class="brands-row">
+      <div class="brand-logo">ZARA</div>
+      <div class="brand-logo">H&M</div>
+      <div class="brand-logo">MANGO</div>
+      <div class="brand-logo">PUMA</div>
+      <div class="brand-logo">NIKE</div>
+      <div class="brand-logo">LAKME</div>
+      <div class="brand-logo">NYKAA</div>
+      <div class="brand-logo">LEVI'S</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-tag">Real People, Real Style</p>
+      <h2>What Our <span class="highlight">Customers Say</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Best shopping experience ever! The clothes are exactly as shown and delivery was super fast."</p>
+        <div class="reviewer"><img src="images/reviewer1.jpg" alt=""/><span>Priya S., Mumbai</span></div>
+      </div>
+      <div class="testimonial-card featured">
+        <div class="stars">★★★★★</div>
+        <p>"The Style Quiz is a game changer — it found my perfect outfits in seconds. I'm obsessed!"</p>
+        <div class="reviewer"><img src="images/reviewer2.jpg" alt=""/><span>Ananya K., Delhi</span></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Skincare products are authentic and affordable. My skin has never looked better. 10/10!"</p>
+        <div class="reviewer"><img src="images/reviewer3.jpg" alt=""/><span>Meera T., Bangalore</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter-card">
+      <div class="nl-left">
+        <h2>Join the Inner Circle</h2>
+        <p>Get exclusive deals, early access to drops, and style tips — delivered to your inbox.</p>
+      </div>
+      <div class="nl-right">
+        <div class="nl-form">
+          <input type="email" placeholder="Your email address"/>
+          <button class="btn-primary">Subscribe</button>
+        </div>
+        <p class="nl-note">No spam. Unsubscribe anytime. 💌</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <a href="index.html" class="brand">SHOPIFY</a>
+        <p>Where style meets soul. Curated fashion and beauty for every identity.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="pages/men.html">Men</a>
+        <a href="pages/women.html">Women</a>
+        <a href="pages/kids.html">Kids</a>
+        <a href="pages/beauty.html">Beauty & Skincare</a>
+        <a href="pages/electronics.html">Electronics</a>
+        <a href="pages/home-decor.html">Home Decor</a>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <a href="pages/track-order.html">Track Order</a>
+        <a href="#">Returns & Exchanges</a>
+        <a href="#">Shipping Info</a>
+        <a href="#">Size Guide</a>
+        <a href="#">FAQs</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a href="pages/login.html">Login</a>
+        <a href="pages/login.html">Sign Up</a>
+        <a href="pages/cart.html">My Cart</a>
+        <a href="pages/wishlist.html">Wishlist</a>
+        <a href="#">Order History</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fas fa-map-marker-alt"></i> 42 Fashion Street, Mumbai 400001</p>
+        <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+        <p><i class="fas fa-envelope"></i> hello@shopify.in</p>
+        <div class="payment-icons">
+          <i class="fab fa-cc-visa"></i>
+          <i class="fab fa-cc-mastercard"></i>
+          <i class="fab fa-cc-paypal"></i>
+          <i class="fab fa-google-pay"></i>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Shopify India. All rights reserved. Designed with 💜 in India.</p>
+      <div>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART TOAST -->
+<div class="cart-toast" id="cartToast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMsg">Item added to cart!</span>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Women's Fashion — Shopify</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/category.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<nav class="navbar" style="position:sticky">
+  <div class="nav-left">
+    <a href="../index.html" class="brand">SHOPIFY</a>
+  </div>
+  <div class="nav-actions">
+    <a href="cart.html" class="nav-icon cart-btn"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a>
+    <a href="wishlist.html" class="nav-icon"><i class="fas fa-heart"></i><span class="badge" id="wishlistCount">0</span></a>
+    <a href="login.html" class="nav-icon"><i class="fas fa-user"></i></a>
+  </div>
+</nav>
+
+<!-- Category Banner -->
+<div class="cat-banner women-banner">
+  <div class="cat-banner-content">
+    <p class="section-tag">New Season</p>
+    <h1>Women's Collection</h1>
+    <p>Explore dresses, ethnic wear, western styles & more</p>
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <span>Women</span></div>
+  </div>
+</div>
+
+<!-- Filter + Products -->
+<section class="shop-layout">
+  <div class="container" style="display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:start">
+
+    <!-- Sidebar Filters -->
+    <aside class="filter-sidebar">
+      <div class="filter-header">
+        <h3>Filters</h3>
+        <button onclick="clearFilters()">Clear All</button>
+      </div>
+
+      <div class="filter-group">
+        <h4>Category</h4>
+        <label><input type="checkbox" checked/> All Women</label>
+        <label><input type="checkbox"/> Dresses</label>
+        <label><input type="checkbox"/> Tops & Blouses</label>
+        <label><input type="checkbox"/> Ethnic Wear</label>
+        <label><input type="checkbox"/> Bottoms</label>
+        <label><input type="checkbox"/> Footwear</label>
+        <label><input type="checkbox"/> Handbags</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Price Range</h4>
+        <div class="price-range">
+          <input type="range" id="priceRange" min="200" max="10000" value="10000" oninput="document.getElementById('priceVal').textContent='₹'+this.value"/>
+          <div class="price-labels"><span>₹200</span><span id="priceVal">₹10000</span></div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Size</h4>
+        <div class="size-filter">
+          <span class="sf active">XS</span><span class="sf">S</span><span class="sf">M</span>
+          <span class="sf">L</span><span class="sf">XL</span><span class="sf">XXL</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Discount</h4>
+        <label><input type="checkbox"/> 10% and above</label>
+        <label><input type="checkbox"/> 20% and above</label>
+        <label><input type="checkbox"/> 30% and above</label>
+        <label><input type="checkbox"/> 50% and above</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Rating</h4>
+        <label><input type="checkbox"/> ★★★★★ 5 stars</label>
+        <label><input type="checkbox"/> ★★★★☆ 4+ stars</label>
+        <label><input type="checkbox"/> ★★★☆☆ 3+ stars</label>
+      </div>
+    </aside>
+
+    <!-- Products -->
+    <div>
+      <div class="shop-header">
+        <p id="productCount">Showing 10 products</p>
+        <div class="sort-select">
+          <label>Sort by:</label>
+          <select id="sortBy" onchange="sortProducts()">
+            <option>Recommended</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Newest First</option>
+            <option>Rating</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-grid" id="womenGrid"></div>
+    </div>
+  </div>
+</section>
+
+<div class="cart-toast" id="cartToast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+<button class="back-to-top show" id="backToTop"><i class="fas fa-chevron-up"></i></button>
+
+<script>window.IMG_BASE = "../";</script>
+<script src="../js/products.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('womenGrid');
+  const womenProducts = [...PRODUCTS, ...NEW_ARRIVALS].filter(p => p.category === 'women');
+  renderProductsToGrid(womenProducts, grid);
+  document.getElementById('productCount').textContent = `Showing ${womenProducts.length} products`;
+  updateCartBadge(); updateWishlistBadge();
+  document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+  // Size filter toggle
+  document.querySelectorAll('.sf').forEach(btn => {
+    btn.addEventListener('click', () => btn.classList.toggle('active'));
+  });
+});
+
+function clearFilters() {
+  document.querySelectorAll('.filter-sidebar input[type=checkbox]').forEach(c => c.checked = false);
+  document.querySelectorAll('.sf').forEach(s => s.classList.remove('active'));
+  document.getElementById('priceRange').value = 10000;
+  document.getElementById('priceVal').textContent = '₹10000';
+}
+
+function sortProducts() {}
+
+function triggerRevealAll() {
+  const els = document.querySelectorAll('.reveal:not(.visible)');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.05 });
+  els.forEach(el => observer.observe(el));
+}
+</script>
+</body>
+</html>

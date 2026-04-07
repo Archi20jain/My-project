@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Checkout — Shopify</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/checkout.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<div class="checkout-wrapper">
+  <!-- Left: Form -->
+  <div class="checkout-left">
+    <a href="../index.html" class="brand co-brand">SHOPIFY</a>
+
+    <!-- Stepper -->
+    <div class="steps">
+      <div class="step active" id="step1Indicator"><span>1</span> Address</div>
+      <div class="step-line"></div>
+      <div class="step" id="step2Indicator"><span>2</span> Payment</div>
+      <div class="step-line"></div>
+      <div class="step" id="step3Indicator"><span>3</span> Review</div>
+    </div>
+
+    <!-- STEP 1: Address -->
+    <div class="checkout-step" id="step1">
+      <h2>Delivery Address</h2>
+
+      <div class="form-row-2">
+        <div class="form-group"><label>First Name</label><input type="text" id="fn" placeholder="First name"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="ln" placeholder="Last name"/></div>
+      </div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" id="phone" placeholder="+91 XXXXX XXXXX"/></div>
+      <div class="form-group"><label>Email</label><input type="email" id="email" placeholder="you@example.com"/></div>
+      <div class="form-group"><label>Street Address</label><input type="text" id="street" placeholder="House/Flat No., Street, Area"/></div>
+      <div class="form-row-2">
+        <div class="form-group"><label>City</label><input type="text" id="city" placeholder="City"/></div>
+        <div class="form-group"><label>State</label>
+          <select id="state">
+            <option value="">Select State</option>
+            <option>Madhya Pradesh</option><option>Maharashtra</option><option>Delhi</option>
+            <option>Karnataka</option><option>Tamil Nadu</option><option>Rajasthan</option>
+            <option>Gujarat</option><option>Uttar Pradesh</option><option>West Bengal</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group"><label>Pincode</label><input type="text" id="pincode" placeholder="6-digit pincode"/></div>
+        <div class="form-group"><label>Delivery Type</label>
+          <select id="delivery">
+            <option>Standard (3–5 days) — FREE</option>
+            <option>Express (1–2 days) — ₹149</option>
+            <option>Same Day — ₹299</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-error" id="step1Error"></div>
+      <button class="co-btn" onclick="goToStep(2)">Continue to Payment <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <!-- STEP 2: Payment -->
+    <div class="checkout-step hidden" id="step2">
+      <h2>Payment Method</h2>
+      <div class="payment-methods">
+        <label class="payment-option active" id="payCard">
+          <input type="radio" name="pay" value="card" checked onchange="showPayForm('card')"/>
+          <i class="fas fa-credit-card"></i> Credit / Debit Card
+        </label>
+        <label class="payment-option" id="payUPI">
+          <input type="radio" name="pay" value="upi" onchange="showPayForm('upi')"/>
+          <i class="fas fa-mobile-alt"></i> UPI
+        </label>
+        <label class="payment-option" id="payNetBanking">
+          <input type="radio" name="pay" value="netbanking" onchange="showPayForm('netbanking')"/>
+          <i class="fas fa-university"></i> Net Banking
+        </label>
+        <label class="payment-option" id="payCOD">
+          <input type="radio" name="pay" value="cod" onchange="showPayForm('cod')"/>
+          <i class="fas fa-money-bill-wave"></i> Cash on Delivery
+        </label>
+      </div>
+
+      <div id="payFormCard" class="pay-form">
+        <div class="card-preview" id="cardPreview">
+          <div class="card-chip"><i class="fas fa-microchip"></i></div>
+          <div class="card-number-preview" id="cardNumPrev">•••• •••• •••• ••••</div>
+          <div class="card-details-row">
+            <div><p class="card-label">Card Holder</p><p id="cardHolderPrev">YOUR NAME</p></div>
+            <div><p class="card-label">Expires</p><p id="cardExpPrev">MM/YY</p></div>
+          </div>
+        </div>
+        <div class="form-group"><label>Card Number</label>
+          <input type="text" id="cardNum" maxlength="19" placeholder="1234 5678 9012 3456"
+            oninput="formatCard(this);document.getElementById('cardNumPrev').textContent=this.value||'•••• •••• •••• ••••'"/>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group"><label>Name on Card</label>
+            <input type="text" id="cardHolder" placeholder="Full Name"
+              oninput="document.getElementById('cardHolderPrev').textContent=this.value.toUpperCase()||'YOUR NAME'"/>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group"><label>MM/YY</label>
+              <input type="text" id="cardExp" maxlength="5" placeholder="MM/YY"
+                oninput="this.value=this.value.replace(/[^0-9/]/g,'');document.getElementById('cardExpPrev').textContent=this.value||'MM/YY'"/>
+            </div>
+            <div class="form-group"><label>CVV</label><input type="password" id="cardCVV" maxlength="3" placeholder="•••"/></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="payFormUPI" class="pay-form hidden">
+        <div class="form-group"><label>UPI ID</label><input type="text" placeholder="yourname@upi"/></div>
+        <p class="upi-note"><i class="fas fa-info-circle"></i> You'll receive a payment request on your UPI app.</p>
+      </div>
+
+      <div id="payFormNetBanking" class="pay-form hidden">
+        <div class="form-group"><label>Select Bank</label>
+          <select><option>SBI</option><option>HDFC</option><option>ICICI</option><option>Axis</option><option>Kotak</option><option>Other</option></select>
+        </div>
+      </div>
+
+      <div id="payFormCOD" class="pay-form hidden">
+        <div class="cod-info"><i class="fas fa-check-circle"></i><p>Pay in cash when your order is delivered to your doorstep. Easy and safe!</p></div>
+      </div>
+
+      <div class="form-error" id="step2Error"></div>
+      <div class="co-btn-row">
+        <button class="co-btn-back" onclick="goToStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
+        <button class="co-btn" onclick="goToStep(3)">Review Order <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Review & Place Order -->
+    <div class="checkout-step hidden" id="step3">
+      <h2>Review Order</h2>
+      <div id="reviewContent"></div>
+      <div class="co-btn-row">
+        <button class="co-btn-back" onclick="goToStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+        <button class="co-btn place-order-btn" id="placeOrderBtn" onclick="placeOrder()">
+          <i class="fas fa-lock"></i> Place Order
+        </button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="checkout-step hidden order-success" id="orderSuccess">
+      <div class="success-animation">
+        <div class="success-circle"><i class="fas fa-check"></i></div>
+      </div>
+      <h2>Order Placed! 🎉</h2>
+      <p>Your order has been placed successfully. You'll receive a confirmation email shortly.</p>
+      <div class="order-id-box" id="orderIdBox"></div>
+      <a href="../index.html" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;margin-top:20px">
+        <i class="fas fa-home"></i> Continue Shopping
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Right: Order Summary -->
+  <div class="checkout-right">
+    <h3>Order Summary</h3>
+    <div id="coSummary">Loading...</div>
+  </div>
+</div>
+
+<script src="../js/products.js"></script>
+<script src="../js/cart.js"></script>
+<script>
+let currentStep = 1;
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderCoSummary();
+  updateCartBadge();
+});
+
+function renderCoSummary() {
+  const cart = getCart();
+  const sub   = getCartTotal();
+  const ship  = sub >= 999 ? 0 : 99;
+  const disc  = Math.round(sub * 0.05);
+  const total = sub + ship - disc;
+  const el = document.getElementById('coSummary');
+  el.innerHTML = `
+    <div class="co-items">
+      ${cart.map(i=>`
+        <div class="co-item">
+          <img src="../${i.img}" onerror="this.src='../images/placeholder.jpg'"/>
+          <div><p>${i.name}</p><span>Qty: ${i.qty}</span></div>
+          <strong>₹${(i.price*i.qty).toLocaleString()}</strong>
+        </div>`).join('')}
+    </div>
+    <div class="co-summary-rows">
+      <div class="co-row"><span>Subtotal</span><span>₹${sub.toLocaleString()}</span></div>
+      <div class="co-row" style="color:#10b981"><span>Discount (5%)</span><span>−₹${disc}</span></div>
+      <div class="co-row"><span>Delivery</span><span>${ship===0?'FREE':'₹'+ship}</span></div>
+      <div class="co-row total"><span>Total</span><span>₹${total.toLocaleString()}</span></div>
+    </div>`;
+}
+
+function goToStep(n) {
+  if (n === 2) {
+    const fn = document.getElementById('fn').value;
+    const st = document.getElementById('street').value;
+    const ci = document.getElementById('city').value;
+    const pi = document.getElementById('pincode').value;
+    if (!fn || !st || !ci || !pi) {
+      document.getElementById('step1Error').textContent = 'Please fill all required fields.';
+      return;
+    }
+    document.getElementById('step1Error').textContent = '';
+  }
+  if (n === 3) {
+    const fn = document.getElementById('fn').value;
+    const ci = document.getElementById('city').value;
+    const pay = document.querySelector('input[name=pay]:checked').value;
+    const cart = getCart();
+    const sub  = getCartTotal();
+    const ship = sub>=999?0:99;
+    const disc = Math.round(sub*0.05);
+    document.getElementById('reviewContent').innerHTML = `
+      <div class="review-block">
+        <h4><i class="fas fa-map-marker-alt"></i> Delivery Address</h4>
+        <p>${fn} ${document.getElementById('ln').value}<br/>
+           ${document.getElementById('street').value}<br/>
+           ${ci}, ${document.getElementById('state').value} - ${document.getElementById('pincode').value}<br/>
+           ${document.getElementById('phone').value}</p>
+      </div>
+      <div class="review-block">
+        <h4><i class="fas fa-credit-card"></i> Payment</h4>
+        <p>${pay === 'card' ? 'Credit/Debit Card ending in '+document.getElementById('cardNum').value.slice(-4) : pay === 'upi' ? 'UPI Payment' : pay === 'cod' ? 'Cash on Delivery' : 'Net Banking'}</p>
+      </div>
+      <div class="review-block">
+        <h4><i class="fas fa-shopping-bag"></i> Items (${cart.length})</h4>
+        ${cart.map(i=>`<div class="review-item"><span>${i.name} × ${i.qty}</span><strong>₹${(i.price*i.qty).toLocaleString()}</strong></div>`).join('')}
+        <div class="review-total">Total: ₹${(sub+ship-disc).toLocaleString()}</div>
+      </div>`;
+  }
+
+  document.querySelectorAll('.checkout-step').forEach(s=>s.classList.add('hidden'));
+  document.getElementById('step'+n).classList.remove('hidden');
+  document.querySelectorAll('.step').forEach((s,i)=>{
+    s.classList.remove('active','done');
+    if(i+1<n) s.classList.add('done');
+    if(i+1===n) s.classList.add('active');
+  });
+  currentStep = n;
+}
+
+function showPayForm(type) {
+  ['card','upi','netbanking','cod'].forEach(t=>{
+    const el = document.getElementById('payForm'+t.charAt(0).toUpperCase()+t.slice(1));
+    if(el) el.classList.toggle('hidden', t!==type);
+  });
+  document.querySelectorAll('.payment-option').forEach(el=>el.classList.remove('active'));
+  const map = {card:'payCard',upi:'payUPI',netbanking:'payNetBanking',cod:'payCOD'};
+  document.getElementById(map[type]) && document.getElementById(map[type]).classList.add('active');
+}
+
+function formatCard(input) {
+  let v = input.value.replace(/\D/g,'').substring(0,16);
+  input.value = v.replace(/(.{4})/g,'$1 ').trim();
+}
+
+function placeOrder() {
+  const btn = document.getElementById('placeOrderBtn');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Placing Order...';
+  btn.disabled = true;
+  setTimeout(() => {
+    clearCart();
+    const orderId = 'SHF' + Date.now().toString().slice(-8);
+    document.getElementById('step3').classList.add('hidden');
+    document.getElementById('orderSuccess').classList.remove('hidden');
+    document.getElementById('orderIdBox').innerHTML = `<p>Order ID: <strong>${orderId}</strong></p>`;
+    document.querySelector('.steps').style.display='none';
+  }, 2000);
+}
+</script>
+</body>
+</html>

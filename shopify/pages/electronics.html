@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Electronics — Shopify</title><link rel="stylesheet" href="../css/style.css"/><link rel="stylesheet" href="../css/category.css"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/></head>
+<body>
+<nav class="navbar" style="position:sticky"><div class="nav-left"><a href="../index.html" class="brand">SHOPIFY</a></div><div class="nav-actions"><a href="cart.html" class="nav-icon"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a></div></nav>
+<div class="cat-banner" style="background:linear-gradient(135deg,#0a0a2e,#1e3a5f,#2563eb)"><div class="cat-banner-content"><p class="section-tag">Tech & Gadgets</p><h1>Electronics</h1><p>Earbuds, Smartwatches, Accessories & more</p><div class="breadcrumb"><a href="../index.html">Home</a> / <span>Electronics</span></div></div></div>
+<section class="shop-layout"><div class="container"><div class="shop-header"><p id="cnt"></p></div><div class="products-grid" id="elecGrid"></div></div></section>
+<div class="cart-toast" id="cartToast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+<script>window.IMG_BASE = "../";</script>
+<script src="../js/products.js"></script><script src="../js/cart.js"></script>
+<script src="../js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const p=PRODUCTS.filter(x=>x.category==='electronics');renderProductsToGrid(p,document.getElementById('elecGrid'));document.getElementById('cnt').textContent=`Showing ${p.length} products`;updateCartBadge();});
+function triggerRevealAll(){const els=document.querySelectorAll('.reveal:not(.visible)');const o=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')});},{threshold:0.05});els.forEach(el=>o.observe(el));}
+</script>
+</body></html>

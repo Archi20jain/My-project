@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Payment Methods — Shopify</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .pay-hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #7c3aed 60%, #c026d3 100%);
+      padding: 80px 20px 60px; text-align: center; color: white;
+    }
+    .pay-hero h1 { font-family: var(--font-display); font-size: clamp(1.8rem,4vw,3rem); margin-bottom: 12px; }
+    .pay-hero p { opacity: 0.85; max-width: 520px; margin: 0 auto; }
+
+    .pay-main { max-width: 1000px; margin: 0 auto; padding: 60px 20px; }
+
+    .pay-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-bottom: 60px; }
+
+    .pay-card {
+      background: white; border-radius: 20px; padding: 32px 24px; text-align: center;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.08);
+      border: 2px solid transparent; transition: all 0.3s;
+    }
+    .pay-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 12px 36px rgba(124,58,237,0.15); }
+    .pay-icon {
+      width: 72px; height: 72px; border-radius: 18px;
+      background: var(--primary-light); color: var(--primary);
+      font-size: 2rem; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+    }
+    .pay-card h3 { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 10px; }
+    .pay-card p { color: var(--text-light); font-size: 0.88rem; line-height: 1.7; margin-bottom: 16px; }
+    .pay-logos { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .pay-logo {
+      background: var(--bg2); border-radius: 8px; padding: 6px 12px;
+      font-size: 0.78rem; font-weight: 700; color: var(--text);
+    }
+
+    .secure-bar {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border: 1.5px solid #86efac; border-radius: 20px;
+      padding: 32px 40px; display: flex; align-items: center; gap: 24px; margin-bottom: 60px;
+    }
+    .secure-bar i { font-size: 2.5rem; color: #16a34a; }
+    .secure-bar h3 { font-family: var(--font-display); margin-bottom: 6px; color: var(--text); }
+    .secure-bar p { color: var(--text-light); font-size: 0.9rem; margin: 0; }
+
+    .faq-list { margin-top: 40px; }
+    .faq-item {
+      background: white; border-radius: 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 12px rgba(124,58,237,0.06); overflow: hidden;
+    }
+    .faq-q {
+      padding: 20px 24px; font-weight: 600; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.2s;
+    }
+    .faq-q:hover { background: var(--bg2); }
+    .faq-q i { color: var(--primary); transition: transform 0.3s; }
+    .faq-q.open i { transform: rotate(180deg); }
+    .faq-a { display: none; padding: 0 24px 20px; color: var(--text-light); font-size: 0.92rem; line-height: 1.7; }
+    .faq-a.show { display: block; }
+
+    .section-title { font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 8px; }
+    .section-sub { color: var(--text-light); margin-bottom: 32px; }
+
+    .emi-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    .emi-table th { background: var(--primary); color: white; padding: 14px 18px; text-align: left; font-size: 0.88rem; }
+    .emi-table th:first-child { border-radius: 10px 0 0 0; }
+    .emi-table th:last-child { border-radius: 0 10px 0 0; }
+    .emi-table td { padding: 13px 18px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .emi-table tr:last-child td { border-bottom: none; }
+    .emi-table tr:nth-child(even) td { background: var(--bg2); }
+
+    @media(max-width:768px){ .pay-grid { grid-template-columns: 1fr 1fr; } .secure-bar { flex-direction: column; text-align: center; } }
+    @media(max-width:480px){ .pay-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" style="position:sticky">
+  <div class="nav-left"><a href="../index.html" class="brand">SHOPIFY</a></div>
+  <div class="nav-actions">
+    <a href="cart.html" class="nav-icon cart-btn"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a>
+    <a href="wishlist.html" class="nav-icon"><i class="fas fa-heart"></i><span class="badge" id="wishlistCount">0</span></a>
+    <a href="login.html" class="nav-icon"><i class="fas fa-user"></i></a>
+  </div>
+</nav>
+
+<div class="pay-hero">
+  <h1><i class="fas fa-lock"></i> Payment Methods</h1>
+  <p>Safe, fast, and flexible — multiple ways to pay for your favourite fashion</p>
+</div>
+
+<div class="pay-main">
+
+  <!-- Security Banner -->
+  <div class="secure-bar">
+    <i class="fas fa-shield-alt"></i>
+    <div>
+      <h3>100% Secure Payments</h3>
+      <p>All transactions are SSL encrypted with 256-bit security. We never store your card details. Powered by Razorpay & Stripe — trusted by 50M+ Indians.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Accepted Payment Methods</h2>
+  <p class="section-sub">Choose what's easiest for you</p>
+
+  <div class="pay-grid">
+
+    <div class="pay-card">
+      <div class="pay-icon"><i class="fas fa-mobile-alt"></i></div>
+      <h3>UPI</h3>
+      <p>Instant payment using any UPI app. No charges, works 24/7.</p>
+      <div class="pay-logos">
+        <span class="pay-logo">GPay</span>
+        <span class="pay-logo">PhonePe</span>
+        <span class="pay-logo">Paytm</span>
+        <span class="pay-logo">BHIM</span>
+      </div>
+    </div>
+
+    <div class="pay-card">
+      <div class="pay-icon"><i class="fab fa-cc-visa"></i></div>
+      <h3>Credit / Debit Card</h3>
+      <p>All Visa, Mastercard, RuPay, and Amex cards accepted.</p>
+      <div class="pay-logos">
+        <span class="pay-logo">Visa</span>
+        <span class="pay-logo">Mastercard</span>
+        <span class="pay-logo">RuPay</span>
+        <span class="pay-logo">Amex</span>
+      </div>
+    </div>
+
+    <div class="pay-card">
+      <div class="pay-icon"><i class="fas fa-university"></i></div>
+      <h3>Net Banking</h3>
+      <p>Pay directly from your bank account via secure net banking.</p>
+      <div class="pay-logos">
+        <span class="pay-logo">SBI</span>
+        <span class="pay-logo">HDFC</span>
+        <span class="pay-logo">ICICI</span>
+        <span class="pay-logo">Axis</span>
+      </div>
+    </div>
+
+    <div class="pay-card">
+      <div class="pay-icon"><i class="fas fa-wallet"></i></div>
+      <h3>Wallets</h3>
+      <p>Use your digital wallet balance for quick one-tap checkout.</p>
+      <div class="pay-logos">
+        <span class="pay-logo">Paytm</span>
+        <span class="pay-logo">Amazon Pay</span>
+        <span class="pay-logo">Freecharge</span>
+      </div>
+    </div>
+
+    <div class="pay-card">
+      <div class="pay-icon"><i class="fas fa-hand-holding-usd"></i></div>
+      <h3>Cash on Delivery</h3>
+      <p>Pay in cash when your order arrives. Available on orders up to ₹10,000.</p>
+      <div class="pay-logos">
+        <span class="pay-logo">COD</span>
+        <span class="pay-logo">Free</span>
+      </div>
+    </div>
+
+    <div class="pay-card">
+      <div class="pay-icon"><i class="fas fa-percentage"></i></div>
+      <h3>EMI</h3>
+      <p>No-cost EMI on orders above ₹3,000. 3, 6, 9 & 12 month options.</p>
+      <div class="pay-logos">
+        <span class="pay-logo">HDFC EMI</span>
+        <span class="pay-logo">Bajaj</span>
+        <span class="pay-logo">ZestMoney</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- EMI Table -->
+  <h2 class="section-title">No-Cost EMI Plans</h2>
+  <p class="section-sub">Split your purchase — pay ₹0 extra in interest</p>
+  <table class="emi-table">
+    <thead>
+      <tr><th>Order Amount</th><th>3 Months</th><th>6 Months</th><th>9 Months</th><th>12 Months</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>₹3,000 – ₹5,000</td><td>₹1,000/mo</td><td>₹500/mo</td><td>—</td><td>—</td></tr>
+      <tr><td>₹5,001 – ₹10,000</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
+      <tr><td>₹10,001 – ₹25,000</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>₹25,001+</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    </tbody>
+  </table>
+
+  <!-- FAQs -->
+  <h2 class="section-title" style="margin-top:60px">Payment FAQs</h2>
+  <p class="section-sub">Common questions answered</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is it safe to save my card on Shopify? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-a">Yes. Card details are stored on Razorpay's PCI-DSS Level 1 certified vault — we never see or store your card number on our servers.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How long does a refund take? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-a">Refunds are processed within 24 hours of return approval. It takes 3–5 business days to reflect in your account depending on your bank.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I pay using multiple methods? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-a">You can use Shopify Coins (loyalty points) + any payment method together. Splitting across two payment methods is not supported currently.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">My payment failed but money got deducted — what do I do? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-a">Don't worry! If the order wasn't placed, the deducted amount is automatically reversed within 5–7 business days. Contact us at hello@shopify.in if it takes longer.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is COD available in all cities? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-a">COD is available in 500+ cities across India. You'll see the COD option at checkout if it's available for your pincode.</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/products.js"></script>
+<script src="../js/cart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => { updateCartBadge(); updateWishlistBadge(); });
+
+function toggleFaq(el) {
+  el.classList.toggle('open');
+  const ans = el.nextElementSibling;
+  ans.classList.toggle('show');
+}
+</script>
+</body>
+</html>
