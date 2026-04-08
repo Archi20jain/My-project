@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 </head>
 <body>
+<div class="custom-cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
 <nav class="navbar" style="position:sticky">
   <div class="nav-left"><a href="../index.html" class="brand">SHOPIFY</a></div>
   <div class="nav-actions">
@@ -33,8 +35,9 @@
 <div class="cart-toast" id="cartToast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
 <script src="../js/products.js"></script>
 <script src="../js/cart.js"></script>
+<script src="../js/Page-common.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded', renderWishlist);
+renderWishlist();
 function renderWishlist() {
   const list = getWishlist();
   const el = document.getElementById('wishlistContent');

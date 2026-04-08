@@ -6,6 +6,7 @@
   <title>Shopify — Where Style Meets Soul</title>
   <link rel="stylesheet" href="css/style.css"/>
   <link rel="stylesheet" href="css/animations.css"/>
+  <link rel="stylesheet" href="css/navbar-hero.css"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 </head>
@@ -80,6 +81,7 @@
     <button class="nav-icon search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
     <a href="pages/wishlist.html" class="nav-icon"><i class="fas fa-heart"></i><span class="badge" id="wishlistCount">0</span></a>
     <a href="pages/cart.html" class="nav-icon cart-btn"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a>
+    <a href="pages/track-order.html" class="nav-icon" title="My Orders"><i class="fas fa-box"></i></a>
     <a href="pages/login.html" class="nav-icon user-btn" id="userBtn"><i class="fas fa-user"></i></a>
   </div>
 </nav>
@@ -107,46 +109,83 @@
 <!-- HERO SECTION -->
 <section class="hero">
   <div class="hero-slides" id="heroSlides">
-    <div class="hero-slide active" style="background: linear-gradient(135deg, #1a0533 0%, #3d0066 50%, #6600cc 100%)">
+    <div class="hero-slide active" style="background: linear-gradient(135deg, #0d0118 0%, #2d0052 45%, #5500aa 100%)">
       <div class="hero-content">
         <p class="hero-tag">New Collection 2025</p>
         <h1>Dress Like<br/><span class="gradient-text">You Mean It</span></h1>
-        <p class="hero-sub">Discover curated fashion for every soul, every story, every season.</p>
+        <p class="hero-sub">Curated fashion for every soul, every story, every season.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>1200+</strong><span>Styles</span></div>
+          <div class="stat-divider"></div>
+          <div class="hero-stat"><strong>50K+</strong><span>Happy Customers</span></div>
+          <div class="stat-divider"></div>
+          <div class="hero-stat"><strong>4.9★</strong><span>Rating</span></div>
+        </div>
         <div class="hero-btns">
           <a href="pages/women.html" class="btn-primary">Shop Women</a>
           <a href="pages/men.html" class="btn-outline">Shop Men</a>
         </div>
       </div>
       <div class="hero-image">
-        <img src="images/hero-women.jpg" alt="Fashion Model" class="hero-img floating"/>
+        <img src="images/hero-women.jpg" alt="Fashion Model" class="hero-img"/>
+        <div class="hero-badge hero-badge-1">
+          <div class="badge-icon purple"><i class="fas fa-tag"></i></div>
+          <div><p>Limited offer</p><strong>Up to 60% OFF</strong></div>
+        </div>
+        <div class="hero-badge hero-badge-2">
+          <div class="badge-icon pink"><i class="fas fa-truck"></i></div>
+          <div><p>Free delivery</p><strong>Orders ₹999+</strong></div>
+        </div>
       </div>
     </div>
-    <div class="hero-slide" style="background: linear-gradient(135deg, #0a1628 0%, #1a3a5c 50%, #0066cc 100%)">
+    <div class="hero-slide" style="background: linear-gradient(135deg, #060d1c 0%, #122040 45%, #1a4a8a 100%)">
       <div class="hero-content">
         <p class="hero-tag">Summer Sale — Up to 60% OFF</p>
         <h1>Beauty<br/><span class="gradient-text">Redefined</span></h1>
         <p class="hero-sub">Premium skincare and makeup for your most radiant self.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>500+</strong><span>Products</span></div>
+          <div class="stat-divider"></div>
+          <div class="hero-stat"><strong>30+</strong><span>Top Brands</span></div>
+          <div class="stat-divider"></div>
+          <div class="hero-stat"><strong>100%</strong><span>Authentic</span></div>
+        </div>
         <div class="hero-btns">
           <a href="pages/beauty.html" class="btn-primary">Explore Beauty</a>
           <a href="#" class="btn-outline">View Offers</a>
         </div>
       </div>
       <div class="hero-image">
-        <img src="images/hero-beauty.jpg" alt="Beauty Products" class="hero-img floating"/>
+        <img src="images/hero-beauty.jpg" alt="Beauty Products" class="hero-img"/>
+        <div class="hero-badge hero-badge-1">
+          <div class="badge-icon pink"><i class="fas fa-star"></i></div>
+          <div><p>Best seller</p><strong>Rose Glow Serum</strong></div>
+        </div>
       </div>
     </div>
-    <div class="hero-slide" style="background: linear-gradient(135deg, #1a2800 0%, #3a5500 50%, #5c8800 100%)">
+    <div class="hero-slide" style="background: linear-gradient(135deg, #0a1600 0%, #1e3800 45%, #3a6600 100%)">
       <div class="hero-content">
         <p class="hero-tag">Kids Collection</p>
         <h1>Play Bold,<br/><span class="gradient-text">Wear Fun</span></h1>
         <p class="hero-sub">Colorful, comfy and durable clothing for your little ones.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>150+</strong><span>Styles</span></div>
+          <div class="stat-divider"></div>
+          <div class="hero-stat"><strong>Flat</strong><span>40% OFF</span></div>
+          <div class="stat-divider"></div>
+          <div class="hero-stat"><strong>Safe</strong><span>Materials</span></div>
+        </div>
         <div class="hero-btns">
           <a href="pages/kids.html" class="btn-primary">Shop Kids</a>
           <a href="#" class="btn-outline">View Toys</a>
         </div>
       </div>
       <div class="hero-image">
-        <img src="images/hero-kids.jpg" alt="Kids Fashion" class="hero-img floating"/>
+        <img src="images/hero-kids.jpg" alt="Kids Fashion" class="hero-img"/>
+        <div class="hero-badge hero-badge-1">
+          <div class="badge-icon purple"><i class="fas fa-child"></i></div>
+          <div><p>Ages 2-16 yrs</p><strong>Flat 40% OFF</strong></div>
+        </div>
       </div>
     </div>
   </div>
@@ -464,6 +503,7 @@
 
 <script src="js/products.js"></script>
 <script src="js/cart.js"></script>
+<script src="js/Page-common.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

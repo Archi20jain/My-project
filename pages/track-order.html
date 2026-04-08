@@ -1,242 +1,398 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Track Order — Shopify</title>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>My Orders — Shopify</title>
   <link rel="stylesheet" href="../css/style.css"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <style>
-    .track-hero {
-      background: linear-gradient(135deg, #1e1b4b 0%, #7c3aed 60%, #c026d3 100%);
-      padding: 80px 20px 60px; text-align: center; color: white;
-    }
-    .track-hero h1 { font-family: var(--font-display); font-size: clamp(1.8rem,4vw,3rem); margin-bottom: 12px; }
-    .track-hero p { opacity: 0.85; }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:var(--font-body);background:#f7f5ff;color:var(--text);min-height:100vh;}
+    a{text-decoration:none;color:inherit;}button{border:none;cursor:pointer;font-family:inherit;}
 
-    .track-main { max-width: 700px; margin: -40px auto 60px; padding: 0 20px; }
+    /* NAV */
+    .navbar{display:flex;align-items:center;padding:0 5%;height:66px;background:white;
+      border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;
+      box-shadow:0 2px 16px rgba(0,0,0,0.06);}
+    .brand{font-family:var(--font-display);font-size:1.45rem;font-weight:900;
+      background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-right:auto;}
+    .nav-actions{display:flex;gap:6px;}
+    .nav-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;
+      justify-content:center;font-size:0.95rem;color:var(--text-light);transition:all .2s;
+      cursor:pointer;position:relative;}
+    .nav-icon:hover{background:var(--primary-light);color:var(--primary);}
+    .badge{position:absolute;top:3px;right:3px;background:#ef4444;font-size:.58rem;
+      font-weight:800;width:16px;height:16px;border-radius:50%;display:flex;
+      align-items:center;justify-content:center;color:white;}
 
-    .track-card {
-      background: white; border-radius: 24px; padding: 40px;
-      box-shadow: 0 8px 40px rgba(124,58,237,0.12);
-    }
+    /* PAGE LAYOUT */
+    .page-wrap{max-width:960px;margin:0 auto;padding:40px 5% 80px;}
 
-    .track-form label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--text); font-size: 0.9rem; }
-    .track-form input {
-      width: 100%; padding: 14px 18px; border: 2px solid var(--border);
-      border-radius: 12px; font-size: 1rem; font-family: var(--font-body);
-      outline: none; transition: border 0.3s; box-sizing: border-box; margin-bottom: 20px;
-    }
-    .track-form input:focus { border-color: var(--primary); }
-    .track-btn {
-      width: 100%; padding: 15px; background: linear-gradient(135deg, var(--primary), #9333ea);
-      color: white; border: none; border-radius: 12px; font-size: 1rem;
-      font-weight: 600; cursor: pointer; transition: opacity 0.3s; font-family: var(--font-body);
-    }
-    .track-btn:hover { opacity: 0.9; }
+    /* PAGE HEADER */
+    .page-header{margin-bottom:32px;}
+    .page-header h1{font-family:var(--font-display);font-size:2rem;font-weight:900;margin-bottom:6px;}
+    .page-header p{color:var(--text-light);font-size:.9rem;}
 
-    .result-box { margin-top: 36px; display: none; }
-    .result-box.show { display: block; }
+    /* TABS */
+    .order-tabs{display:flex;gap:6px;margin-bottom:28px;flex-wrap:wrap;}
+    .otab{padding:9px 20px;border-radius:99px;font-size:.85rem;font-weight:600;
+      border:2px solid var(--border);background:white;color:var(--text-light);cursor:pointer;transition:all .2s;}
+    .otab.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary);}
+    .otab:hover:not(.active){border-color:#c4b5fd;}
 
-    .order-summary {
-      background: var(--bg2); border-radius: 16px; padding: 24px; margin-bottom: 28px;
-    }
-    .order-summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.92rem; }
-    .order-summary-row:last-child { margin-bottom: 0; }
-    .order-summary-row span:first-child { color: var(--text-light); }
-    .order-summary-row span:last-child { font-weight: 600; }
+    /* SEARCH BAR */
+    .order-search{display:flex;gap:10px;margin-bottom:24px;}
+    .order-search input{flex:1;padding:11px 16px;border:2px solid var(--border);border-radius:10px;
+      font-size:.88rem;outline:none;font-family:inherit;}
+    .order-search input:focus{border-color:var(--primary);}
+    .order-search button{padding:11px 20px;background:var(--gradient);color:white;
+      border-radius:10px;font-weight:700;font-size:.88rem;}
 
-    .status-badge {
-      display: inline-block; padding: 5px 14px; border-radius: 20px;
-      font-size: 0.82rem; font-weight: 700; text-transform: uppercase;
-    }
-    .status-shipped { background: #dcfce7; color: #16a34a; }
-    .status-processing { background: #fef9c3; color: #ca8a04; }
-    .status-delivered { background: #ede9fe; color: var(--primary); }
+    /* ORDER CARD */
+    .order-card{background:white;border-radius:16px;padding:22px 24px;
+      margin-bottom:16px;box-shadow:0 2px 16px rgba(0,0,0,.06);
+      border:1px solid var(--border);transition:box-shadow .2s;}
+    .order-card:hover{box-shadow:0 8px 32px rgba(124,58,237,.12);}
 
-    /* Timeline */
-    .timeline { position: relative; padding-left: 36px; }
-    .timeline::before {
-      content: ''; position: absolute; left: 14px; top: 12px;
-      bottom: 12px; width: 2px; background: #e5e7eb;
-    }
-    .timeline-item { position: relative; margin-bottom: 28px; }
-    .timeline-item:last-child { margin-bottom: 0; }
-    .tl-dot {
-      position: absolute; left: -36px; top: 4px;
-      width: 28px; height: 28px; border-radius: 50%;
-      background: #e5e7eb; display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; color: white; z-index: 1;
-    }
-    .tl-dot.done { background: var(--primary); }
-    .tl-dot.active { background: #16a34a; box-shadow: 0 0 0 4px #dcfce7; }
-    .tl-title { font-weight: 600; font-size: 0.95rem; }
-    .tl-meta { color: var(--text-light); font-size: 0.83rem; margin-top: 3px; }
+    .order-card-header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+      margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+    .order-id{font-weight:800;font-size:.95rem;color:var(--primary);}
+    .order-date{font-size:.8rem;color:var(--text-light);margin-left:auto;}
+    .order-total{font-weight:800;font-size:1rem;}
 
-    .delivery-info {
-      background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 14px;
-      padding: 18px 22px; display: flex; align-items: center; gap: 14px; margin-top: 20px;
-    }
-    .delivery-info i { color: #16a34a; font-size: 1.4rem; }
-    .delivery-info p { margin: 0; font-size: 0.92rem; color: var(--text); }
-    .delivery-info strong { color: #16a34a; }
+    /* STATUS BADGE */
+    .status-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;
+      border-radius:99px;font-size:.75rem;font-weight:700;letter-spacing:.04em;}
+    .s-delivered{background:#d1fae5;color:#065f46;}
+    .s-shipped{background:#dbeafe;color:#1e40af;}
+    .s-processing{background:#fef3c7;color:#92400e;}
+    .s-cancelled{background:#fee2e2;color:#991b1b;}
+    .s-returned{background:#f3f4f6;color:#6b7280;}
 
-    .sample-ids { margin-top: 20px; background: var(--bg2); border-radius: 12px; padding: 16px 20px; }
-    .sample-ids p { font-size: 0.85rem; color: var(--text-light); margin: 0 0 8px; font-weight: 600; }
-    .sample-chips { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip {
-      padding: 5px 12px; background: white; border: 1.5px solid var(--primary);
-      border-radius: 20px; font-size: 0.82rem; color: var(--primary);
-      cursor: pointer; font-weight: 600; transition: all 0.2s;
+    /* ORDER ITEMS */
+    .order-items{display:flex;flex-direction:column;gap:12px;margin-bottom:16px;}
+    .order-item{display:flex;align-items:center;gap:14px;}
+    .item-img{width:60px;height:70px;border-radius:8px;object-fit:cover;
+      background:#ede9fe;flex-shrink:0;}
+    .item-info{flex:1;}
+    .item-info h4{font-size:.9rem;font-weight:600;margin-bottom:3px;}
+    .item-info p{font-size:.78rem;color:var(--text-light);}
+    .item-price{font-weight:800;font-size:.9rem;flex-shrink:0;}
+
+    /* TRACKING STEPPER */
+    .tracking-stepper{display:flex;align-items:flex-start;gap:0;margin:18px 0 0;overflow-x:auto;padding-bottom:4px;}
+    .t-step{display:flex;flex-direction:column;align-items:center;flex:1;min-width:80px;position:relative;}
+    .t-step:not(:last-child)::after{content:'';position:absolute;top:18px;left:calc(50% + 18px);
+      right:calc(-50% + 18px);height:2px;background:var(--border);z-index:0;}
+    .t-step.done:not(:last-child)::after{background:var(--primary);}
+    .t-dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--border);
+      display:flex;align-items:center;justify-content:center;font-size:.85rem;
+      background:white;z-index:1;transition:all .3s;}
+    .t-step.done .t-dot{background:var(--primary);border-color:var(--primary);color:white;}
+    .t-step.current .t-dot{background:white;border-color:var(--primary);color:var(--primary);
+      box-shadow:0 0 0 4px rgba(124,58,237,.15);}
+    .t-step span{font-size:.7rem;font-weight:600;margin-top:6px;text-align:center;
+      color:var(--text-light);}
+    .t-step.done span,.t-step.current span{color:var(--text);}
+
+    /* CARD ACTIONS */
+    .order-actions{display:flex;gap:8px;flex-wrap:wrap;}
+    .btn-sm{padding:8px 16px;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;}
+    .btn-outline-sm{background:white;border:2px solid var(--border);color:var(--text);}
+    .btn-outline-sm:hover{border-color:var(--primary);color:var(--primary);}
+    .btn-primary-sm{background:var(--gradient);color:white;border:none;
+      box-shadow:0 3px 10px rgba(124,58,237,.3);}
+    .btn-primary-sm:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(124,58,237,.35);}
+    .btn-danger-sm{background:white;border:2px solid #fecaca;color:#dc2626;}
+    .btn-danger-sm:hover{background:#fee2e2;}
+
+    /* EMPTY STATE */
+    .empty-orders{text-align:center;padding:80px 20px;background:white;border-radius:16px;
+      box-shadow:0 2px 16px rgba(0,0,0,.06);}
+    .empty-orders i{font-size:3.5rem;color:#d1d5db;margin-bottom:18px;display:block;}
+    .empty-orders h3{font-family:var(--font-display);font-size:1.5rem;margin-bottom:8px;}
+    .empty-orders p{color:var(--text-light);margin-bottom:24px;}
+
+    /* SUMMARY ROW */
+    .order-summary-row{display:flex;justify-content:space-between;align-items:center;
+      padding-top:14px;border-top:1px solid var(--border);margin-top:4px;flex-wrap:wrap;gap:10px;}
+    .summary-pill{display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--text-light);}
+    .summary-pill i{font-size:.7rem;}
+
+    @media(max-width:600px){
+      .order-card-header{flex-direction:column;align-items:flex-start;}
+      .order-date{margin-left:0;}
+      .tracking-stepper{gap:0;}
     }
-    .chip:hover { background: var(--primary); color: white; }
   </style>
 </head>
 <body>
+<div class="custom-cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
 
-<nav class="navbar" style="position:sticky">
-  <div class="nav-left"><a href="../index.html" class="brand">SHOPIFY</a></div>
+<nav class="navbar">
+  <a href="../index.html" class="brand">SHOPIFY</a>
   <div class="nav-actions">
-    <a href="cart.html" class="nav-icon cart-btn"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a>
     <a href="wishlist.html" class="nav-icon"><i class="fas fa-heart"></i><span class="badge" id="wishlistCount">0</span></a>
+    <a href="cart.html" class="nav-icon"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a>
+    <a href="track-order.html" class="nav-icon" style="color:var(--primary);background:var(--primary-light)"><i class="fas fa-box"></i></a>
     <a href="login.html" class="nav-icon"><i class="fas fa-user"></i></a>
   </div>
 </nav>
 
-<div class="track-hero">
-  <h1><i class="fas fa-map-marker-alt"></i> Track Your Order</h1>
-  <p>Enter your Order ID to get real-time delivery updates</p>
-</div>
-
-<div class="track-main">
-  <div class="track-card">
-    <div class="track-form">
-      <label>Order ID</label>
-      <input type="text" id="orderIdInput" placeholder="e.g. SHF-2024-78342" maxlength="20"/>
-      <label>Email / Mobile</label>
-      <input type="text" id="emailInput" placeholder="Email or 10-digit mobile number"/>
-      <button class="track-btn ripple" onclick="trackOrder()">
-        <i class="fas fa-search"></i> &nbsp;Track Order
-      </button>
-    </div>
-
-    <!-- Sample IDs -->
-    <div class="sample-ids">
-      <p>Try a sample order ID:</p>
-      <div class="sample-chips">
-        <span class="chip" onclick="fillSample('SHF-2024-78342')">SHF-2024-78342</span>
-        <span class="chip" onclick="fillSample('SHF-2024-91203')">SHF-2024-91203</span>
-        <span class="chip" onclick="fillSample('SHF-2024-55671')">SHF-2024-55671</span>
-      </div>
-    </div>
-
-    <!-- Result -->
-    <div class="result-box" id="resultBox">
-      <hr style="margin:28px 0;border:none;border-top:1.5px solid var(--border)"/>
-
-      <div class="order-summary" id="orderSummary"></div>
-
-      <h4 style="margin-bottom:20px;font-family:var(--font-display)">Delivery Timeline</h4>
-      <div class="timeline" id="timeline"></div>
-      <div class="delivery-info" id="deliveryInfo"></div>
-    </div>
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>My Orders</h1>
+    <p>Track, manage, and review all your orders</p>
   </div>
+
+  <!-- Tabs -->
+  <div class="order-tabs">
+    <button class="otab active" onclick="filterOrders('all',this)">All Orders</button>
+    <button class="otab" onclick="filterOrders('processing',this)">Processing</button>
+    <button class="otab" onclick="filterOrders('shipped',this)">Shipped</button>
+    <button class="otab" onclick="filterOrders('delivered',this)">Delivered</button>
+    <button class="otab" onclick="filterOrders('cancelled',this)">Cancelled</button>
+  </div>
+
+  <!-- Search -->
+  <div class="order-search">
+    <input type="text" id="orderSearch" placeholder="Search by order ID, product name..." oninput="searchOrders()"/>
+    <button onclick="searchOrders()"><i class="fas fa-search"></i></button>
+  </div>
+
+  <!-- Orders List -->
+  <div id="ordersContainer"></div>
 </div>
 
+<script>window.IMG_BASE="../";</script>
 <script src="../js/products.js"></script>
 <script src="../js/cart.js"></script>
+<script src="../js/category-init.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded', () => { updateCartBadge(); updateWishlistBadge(); });
-
-const ORDERS = {
-  'SHF-2024-78342': {
-    item: 'Floral Midi Dress (Zara) — Size M', date: '03 Apr 2026',
-    amount: '₹1,899', payment: 'UPI (GPay)', status: 'shipped',
-    eta: 'Expected by 08 Apr 2026',
-    steps: [
-      { label: 'Order Placed', meta: '03 Apr 2026, 10:22 AM', done: true },
-      { label: 'Payment Confirmed', meta: '03 Apr 2026, 10:23 AM', done: true },
-      { label: 'Packed at Warehouse', meta: '03 Apr 2026, 4:00 PM', done: true },
-      { label: 'Shipped — Delhivery #DL8823741', meta: '04 Apr 2026, 9:00 AM', done: true, active: true },
-      { label: 'Out for Delivery', meta: 'Expected: 08 Apr 2026', done: false },
-      { label: 'Delivered', meta: '', done: false },
-    ]
-  },
-  'SHF-2024-91203': {
-    item: 'Wireless Earbuds Pro (boAt) — Black', date: '06 Apr 2026',
-    amount: '₹2,499', payment: 'Credit Card', status: 'processing',
-    eta: 'Expected by 10 Apr 2026',
-    steps: [
-      { label: 'Order Placed', meta: '06 Apr 2026, 3:15 PM', done: true },
-      { label: 'Payment Confirmed', meta: '06 Apr 2026, 3:16 PM', done: true },
-      { label: 'Packed at Warehouse', meta: 'In progress...', done: false, active: true },
-      { label: 'Shipped', meta: '', done: false },
-      { label: 'Out for Delivery', meta: '', done: false },
-      { label: 'Delivered', meta: '', done: false },
-    ]
-  },
-  'SHF-2024-55671': {
-    item: 'Slim Fit Jeans Indigo (Levis) — 32W', date: '01 Apr 2026',
-    amount: '₹2,499', payment: 'Cash on Delivery', status: 'delivered',
-    eta: 'Delivered on 05 Apr 2026',
-    steps: [
-      { label: 'Order Placed', meta: '01 Apr 2026', done: true },
-      { label: 'Payment Confirmed', meta: '01 Apr 2026', done: true },
-      { label: 'Packed at Warehouse', meta: '01 Apr 2026', done: true },
-      { label: 'Shipped — BlueDart #BD992341', meta: '02 Apr 2026', done: true },
-      { label: 'Out for Delivery', meta: '05 Apr 2026, 8:00 AM', done: true },
-      { label: 'Delivered ✓', meta: '05 Apr 2026, 1:42 PM', done: true },
-    ]
-  }
-};
-
-function fillSample(id) {
-  document.getElementById('orderIdInput').value = id;
-  document.getElementById('emailInput').value = 'demo@shopify.in';
+// ---- ORDER DATA ----
+// Merge localStorage placed orders + demo orders
+function getDemoOrders() {
+  return [
+    {
+      id: 'SHP-2026-78421',
+      date: 'Apr 7, 2026',
+      status: 'delivered',
+      items: [
+        { name: 'Premium Polo T-Shirt', brand: 'H&M', size: 'S', qty: 1, price: 799, img: 'images/p-men-polo.jpg' }
+      ],
+      total: 858,
+      address: 'Indore, Madhya Pradesh — 452001',
+      steps: ['ordered','packed','shipped','out-for-delivery','delivered'],
+      currentStep: 4
+    },
+    {
+      id: 'SHP-2026-77110',
+      date: 'Apr 3, 2026',
+      status: 'shipped',
+      items: [
+        { name: 'Slim Fit Jeans - Indigo', brand: "Levi's", size: 'M', qty: 1, price: 2499, img: 'images/p-men-jeans.jpg' },
+        { name: 'Classic Oxford Shirt', brand: 'Zara Man', size: 'M', qty: 1, price: 1299, img: 'images/p-men-shirt.jpg' }
+      ],
+      total: 3892,
+      address: 'Indore, Madhya Pradesh — 452001',
+      steps: ['ordered','packed','shipped','out-for-delivery','delivered'],
+      currentStep: 2
+    },
+    {
+      id: 'SHP-2026-74993',
+      date: 'Mar 28, 2026',
+      status: 'processing',
+      items: [
+        { name: 'Rose Glow Serum 30ml', brand: 'Minimalist', size: 'N/A', qty: 2, price: 599, img: 'images/p-skincare-serum.jpg' }
+      ],
+      total: 1257,
+      address: 'Indore, Madhya Pradesh — 452001',
+      steps: ['ordered','packed','shipped','out-for-delivery','delivered'],
+      currentStep: 1
+    },
+    {
+      id: 'SHP-2026-71204',
+      date: 'Mar 15, 2026',
+      status: 'delivered',
+      items: [
+        { name: 'Bomber Jacket - Olive', brand: 'Mango Man', size: 'L', qty: 1, price: 3499, img: 'images/p-men-jacket.jpg' }
+      ],
+      total: 3598,
+      address: 'Indore, Madhya Pradesh — 452001',
+      steps: ['ordered','packed','shipped','out-for-delivery','delivered'],
+      currentStep: 4
+    },
+    {
+      id: 'SHP-2026-68852',
+      date: 'Mar 2, 2026',
+      status: 'cancelled',
+      items: [
+        { name: 'Matte Velvet Lipstick', brand: 'Lakme', size: 'N/A', qty: 3, price: 349, img: 'images/p-beauty-lipstick.jpg' }
+      ],
+      total: 1047,
+      address: 'Indore, Madhya Pradesh — 452001',
+      steps: ['ordered','packed','shipped','out-for-delivery','delivered'],
+      currentStep: 0
+    }
+  ];
 }
 
-function trackOrder() {
-  const id = document.getElementById('orderIdInput').value.trim().toUpperCase();
-  const email = document.getElementById('emailInput').value.trim();
-  const resultBox = document.getElementById('resultBox');
+// Merge with localStorage orders from checkout
+function getAllOrders() {
+  const demo = getDemoOrders();
+  try {
+    const saved = JSON.parse(localStorage.getItem('shopify_orders') || '[]');
+    return [...saved, ...demo];
+  } catch(e) { return demo; }
+}
 
-  if (!id || !email) { alert('Please fill in both fields.'); return; }
+const STATUS_META = {
+  delivered:   { label: 'Delivered',      cls: 's-delivered', icon: 'fas fa-check-circle' },
+  shipped:     { label: 'Shipped',         cls: 's-shipped',   icon: 'fas fa-truck' },
+  processing:  { label: 'Processing',      cls: 's-processing',icon: 'fas fa-clock' },
+  cancelled:   { label: 'Cancelled',       cls: 's-cancelled', icon: 'fas fa-times-circle' },
+  returned:    { label: 'Returned',         cls: 's-returned',  icon: 'fas fa-undo' },
+};
 
-  const order = ORDERS[id];
-  if (!order) {
-    document.getElementById('orderSummary').innerHTML = `<p style="color:#ef4444;text-align:center"><i class="fas fa-exclamation-circle"></i> Order not found. Please check your Order ID.</p>`;
-    document.getElementById('timeline').innerHTML = '';
-    document.getElementById('deliveryInfo').innerHTML = '';
-    resultBox.classList.add('show');
+const STEP_LABELS = ['Ordered','Packed','Shipped','Out for Delivery','Delivered'];
+const STEP_ICONS  = ['fas fa-shopping-bag','fas fa-box','fas fa-truck','fas fa-motorcycle','fas fa-check-circle'];
+
+let currentFilter = 'all';
+
+function renderOrders(orders) {
+  const container = document.getElementById('ordersContainer');
+  if (!orders.length) {
+    container.innerHTML = `
+      <div class="empty-orders">
+        <i class="fas fa-box-open"></i>
+        <h3>No orders found</h3>
+        <p>You haven't placed any orders yet, or no orders match your filter.</p>
+        <a href="../index.html" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:10px;font-weight:700;">
+          <i class="fas fa-shopping-bag"></i> Start Shopping
+        </a>
+      </div>`;
     return;
   }
 
-  const statusMap = { shipped: 'status-shipped', processing: 'status-processing', delivered: 'status-delivered' };
-  const statusLabel = { shipped: 'Shipped', processing: 'Processing', delivered: 'Delivered' };
+  container.innerHTML = orders.map(order => {
+    const sm = STATUS_META[order.status] || STATUS_META.processing;
+    const cancelled = order.status === 'cancelled';
+    const delivered = order.status === 'delivered';
 
-  document.getElementById('orderSummary').innerHTML = `
-    <div class="order-summary-row"><span>Order ID</span><span>${id}</span></div>
-    <div class="order-summary-row"><span>Item</span><span>${order.item}</span></div>
-    <div class="order-summary-row"><span>Order Date</span><span>${order.date}</span></div>
-    <div class="order-summary-row"><span>Amount</span><span>${order.amount}</span></div>
-    <div class="order-summary-row"><span>Payment</span><span>${order.payment}</span></div>
-    <div class="order-summary-row"><span>Status</span><span><span class="status-badge ${statusMap[order.status]}">${statusLabel[order.status]}</span></span></div>
-  `;
+    const itemsHTML = order.items.map(item => `
+      <div class="order-item">
+        <img class="item-img" src="${window.IMG_BASE}${item.img}" alt="${item.name}"
+          onerror="this.src='${window.IMG_BASE}images/placeholder.jpg'"/>
+        <div class="item-info">
+          <h4>${item.name}</h4>
+          <p>${item.brand} · Size: ${item.size} · Qty: ${item.qty}</p>
+        </div>
+        <span class="item-price">₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
+      </div>`).join('');
 
-  document.getElementById('timeline').innerHTML = order.steps.map(s => `
-    <div class="timeline-item">
-      <div class="tl-dot ${s.done ? (s.active ? 'active' : 'done') : ''}">
-        <i class="fas fa-${s.done ? 'check' : 'circle'}" style="font-size:0.65rem"></i>
-      </div>
-      <div class="tl-title" style="color:${s.done ? 'var(--text)' : 'var(--text-light)'}">${s.label}</div>
-      ${s.meta ? `<div class="tl-meta">${s.meta}</div>` : ''}
-    </div>
-  `).join('');
+    const stepperHTML = !cancelled ? `
+      <div class="tracking-stepper">
+        ${STEP_LABELS.map((lbl, i) => {
+          const cls = i < order.currentStep ? 'done' : i === order.currentStep ? 'current' : '';
+          return `<div class="t-step ${cls}">
+            <div class="t-dot"><i class="${STEP_ICONS[i]}"></i></div>
+            <span>${lbl}</span>
+          </div>`;
+        }).join('')}
+      </div>` : '';
 
-  document.getElementById('deliveryInfo').innerHTML = `<i class="fas fa-truck"></i><p>${order.eta}</p>`;
-  resultBox.classList.add('show');
+    const actionsHTML = `
+      <div class="order-actions">
+        ${delivered ? `<button class="btn-sm btn-primary-sm" onclick="reorder('${order.id}')"><i class="fas fa-redo"></i> Reorder</button>` : ''}
+        ${delivered ? `<button class="btn-sm btn-outline-sm"><i class="fas fa-star"></i> Review</button>` : ''}
+        ${!cancelled && !delivered ? `<button class="btn-sm btn-outline-sm"><i class="fas fa-map-marker-alt"></i> Track Live</button>` : ''}
+        <button class="btn-sm btn-outline-sm"><i class="fas fa-receipt"></i> Invoice</button>
+        ${!cancelled && !delivered ? `<button class="btn-sm btn-danger-sm" onclick="cancelOrder('${order.id}')"><i class="fas fa-times"></i> Cancel</button>` : ''}
+        ${delivered ? `<button class="btn-sm btn-outline-sm"><i class="fas fa-undo"></i> Return</button>` : ''}
+      </div>`;
+
+    return `
+      <div class="order-card" data-status="${order.status}" data-id="${order.id}">
+        <div class="order-card-header">
+          <div>
+            <div class="order-id">#${order.id}</div>
+            <div style="font-size:.78rem;color:var(--text-light);margin-top:2px">
+              <i class="fas fa-map-marker-alt" style="font-size:.68rem"></i> ${order.address}
+            </div>
+          </div>
+          <span class="status-badge ${sm.cls}"><i class="${sm.icon}"></i> ${sm.label}</span>
+          <span class="order-date"><i class="fas fa-calendar-alt" style="font-size:.7rem;margin-right:4px"></i>${order.date}</span>
+          <span class="order-total">₹${order.total.toLocaleString('en-IN')}</span>
+        </div>
+        <div class="order-items">${itemsHTML}</div>
+        ${stepperHTML}
+        <div class="order-summary-row">
+          <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            <span class="summary-pill"><i class="fas fa-box"></i> ${order.items.reduce((s,i)=>s+i.qty,0)} item(s)</span>
+            <span class="summary-pill"><i class="fas fa-truck"></i> Free Delivery</span>
+            ${delivered?'<span class="summary-pill" style="color:#10b981"><i class="fas fa-check"></i> Delivered</span>':''}
+          </div>
+          ${actionsHTML}
+        </div>
+      </div>`;
+  }).join('');
 }
+
+function filterOrders(status, btn) {
+  currentFilter = status;
+  document.querySelectorAll('.otab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  applyFiltersAndSearch();
+}
+
+function searchOrders() { applyFiltersAndSearch(); }
+
+function applyFiltersAndSearch() {
+  let orders = getAllOrders();
+  if (currentFilter !== 'all') orders = orders.filter(o => o.status === currentFilter);
+  const q = document.getElementById('orderSearch').value.trim().toLowerCase();
+  if (q) orders = orders.filter(o =>
+    o.id.toLowerCase().includes(q) ||
+    o.items.some(i => i.name.toLowerCase().includes(q) || i.brand.toLowerCase().includes(q))
+  );
+  renderOrders(orders);
+}
+
+function cancelOrder(id) {
+  if (!confirm('Cancel this order?')) return;
+  const orders = getAllOrders();
+  const o = orders.find(x => x.id === id);
+  if (o) {
+    o.status = 'cancelled';
+    o.currentStep = 0;
+    // save if in localStorage
+    const saved = JSON.parse(localStorage.getItem('shopify_orders') || '[]');
+    const si = saved.findIndex(x => x.id === id);
+    if (si > -1) { saved[si].status = 'cancelled'; localStorage.setItem('shopify_orders', JSON.stringify(saved)); }
+  }
+  applyFiltersAndSearch();
+  showToast('Order cancelled successfully');
+}
+
+function reorder(id) {
+  const order = getAllOrders().find(o => o.id === id);
+  if (!order) return;
+  order.items.forEach(item => {
+    const product = [...(window.PRODUCTS||[]),...(window.NEW_ARRIVALS||[])].find(p => p.name === item.name);
+    if (product) addToCart(product, item.qty, item.size);
+  });
+  showToast('Items added to cart! 🛍️');
+  setTimeout(() => { window.location.href = 'cart.html'; }, 1200);
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+  applyFiltersAndSearch();
+  updateCartBadge();
+  updateWishlistBadge();
+});
 </script>
 </body>
 </html>

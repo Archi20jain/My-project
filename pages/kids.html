@@ -1,16 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Kids — Shopify</title><link rel="stylesheet" href="../css/style.css"/><link rel="stylesheet" href="../css/category.css"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/></head>
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Kids Collection — Shopify</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/category.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
 <body>
-<nav class="navbar" style="position:sticky"><div class="nav-left"><a href="../index.html" class="brand">SHOPIFY</a></div><div class="nav-actions"><a href="cart.html" class="nav-icon"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a><a href="wishlist.html" class="nav-icon"><i class="fas fa-heart"></i><span class="badge" id="wishlistCount">0</span></a></div></nav>
-<div class="cat-banner kids-banner"><div class="cat-banner-content"><p class="section-tag">Colorful & Fun</p><h1>Kids' Collection</h1><p>Clothing, Toys, Accessories for 0–16 years</p><div class="breadcrumb"><a href="../index.html">Home</a> / <span>Kids</span></div></div></div>
-<section class="shop-layout"><div class="container"><div class="shop-header"><p id="cnt"></p></div><div class="products-grid" id="kidsGrid"></div></div></section>
+<div class="custom-cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<nav class="navbar" id="navbar" style="position:sticky;top:0;z-index:100;background:white;border-bottom:1px solid var(--border)">
+  <div class="nav-left">
+    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+    <a href="../index.html" class="brand">SHOPIFY</a>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html">Home</a></li>
+    <li class="dropdown"><a href="men.html">Men <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown-menu"><a href="men.html">All Men</a><a href="men.html">Shirts</a><a href="men.html">T-Shirts</a><a href="men.html">Jeans</a><a href="men.html">Jackets</a><a href="men.html">Footwear</a></div>
+    </li>
+    <li class="dropdown"><a href="women.html">Women <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown-menu"><a href="women.html">All Women</a><a href="women.html">Dresses</a><a href="women.html">Tops & Blouses</a><a href="women.html">Ethnic Wear</a><a href="women.html">Footwear</a></div>
+    </li>
+    <li class="dropdown"><a href="kids.html">Kids <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown-menu"><a href="kids.html">All Kids</a><a href="kids.html">Boys</a><a href="kids.html">Girls</a><a href="kids.html">Toys & Games</a></div>
+    </li>
+    <li class="dropdown"><a href="beauty.html">Beauty <i class="fas fa-chevron-down"></i></a>
+      <div class="dropdown-menu"><a href="beauty.html">All Beauty</a><a href="beauty.html">Makeup</a><a href="beauty.html">Skincare</a><a href="beauty.html">Fragrances</a></div>
+    </li>
+    <li><a href="electronics.html">Electronics</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="wishlist.html" class="nav-icon"><i class="fas fa-heart"></i><span class="badge" id="wishlistCount">0</span></a>
+    <a href="cart.html" class="nav-icon"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></a>
+    <a href="track-order.html" class="nav-icon" title="My Orders"><i class="fas fa-box"></i></a>
+    <a href="login.html" class="nav-icon"><i class="fas fa-user"></i></a>
+  </div>
+</nav>
+<div class="cat-banner kids-banner">
+  <div class="cat-banner-content">
+    <p class="section-tag">Colorful & Fun</p>
+    <h1>Kids Collection</h1>
+    <p>Clothing, Toys & more for 0–16 years</p>
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <span>Kids Collection</span></div>
+  </div>
+</div>
+<section class="shop-layout">
+  <div class="container" style="display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:start">
+    <aside class="filter-sidebar">
+      <div class="filter-header"><h3>Filters</h3><button onclick="clearFilters()">Clear All</button></div>
+      <div class="filter-group"><h4>Category</h4>
+<label><input type="checkbox" class="cat-check" value="boys"/> Boys</label>
+<label><input type="checkbox" class="cat-check" value="girls"/> Girls</label>
+</div>
+<div class="filter-group"><h4>Age Group</h4><div class="size-filter">
+<span class="sf">0–2</span><span class="sf">2–8</span><span class="sf">9–16</span>
+</div></div>
+      <div class="filter-group">
+        <h4>Price Range</h4>
+        <div class="price-range">
+          <input type="range" id="priceRange" min="100" max="5000" value="5000"
+            oninput="document.getElementById('priceVal').textContent='₹'+this.value"/>
+          <div class="price-labels"><span>₹100</span><span id="priceVal">₹5000</span></div>
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>Discount</h4>
+        <label><input type="checkbox" class="disc-check" value="30"/> 30% and above</label>
+        <label><input type="checkbox" class="disc-check" value="40"/> 40% and above</label>
+      </div>
+      <div class="filter-group">
+        <h4>Rating</h4>
+        <label><input type="checkbox" class="rating-check" value="4.5"/> ★★★★★ 4.5+</label>
+        <label><input type="checkbox" class="rating-check" value="4"/> ★★★★☆ 4+ stars</label>
+      </div>
+    </aside>
+    <div>
+      <div class="shop-header">
+        <p id="productCount">Loading...</p>
+        <div class="sort-select"><label>Sort by:</label>
+          <select id="sortBy">
+            <option>Recommended</option><option>Price: Low to High</option>
+            <option>Price: High to Low</option><option>Rating</option><option>Most Popular</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-grid" id="kidsGrid"></div>
+    </div>
+  </div>
+</section>
 <div class="cart-toast" id="cartToast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+<button class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></button>
 <script>window.IMG_BASE = "../";</script>
-<script src="../js/products.js"></script><script src="../js/cart.js"></script>
-<script src="../js/main.js"></script>
+<script src="../js/products.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/Page-common.js"></script>
+<script src="../js/category-init.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded',()=>{const p=[...PRODUCTS,...NEW_ARRIVALS].filter(x=>x.category==='kids');renderProductsToGrid(p,document.getElementById('kidsGrid'));document.getElementById('cnt').textContent=`Showing ${p.length} products`;updateCartBadge();updateWishlistBadge();});
-function triggerRevealAll(){const els=document.querySelectorAll('.reveal:not(.visible)');const o=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')});},{threshold:0.05});els.forEach(el=>o.observe(el));}
+initCategoryPage('kids', 'kidsGrid', 'productCount');
 </script>
-</body></html>
+</body>
+</html>

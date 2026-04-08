@@ -109,7 +109,16 @@
   min-width: 200px; overflow: hidden;
   backdrop-filter: blur(20px);
   padding: 6px !important;
+  opacity: 0; visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
 }
+.dropdown:hover .dropdown-menu {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) !important;
+}
+.dropdown:hover .fa-chevron-down { transform: rotate(180deg); }
 .dropdown-menu a {
   display: flex !important; align-items: center; gap: 10px;
   padding: 10px 14px !important;
